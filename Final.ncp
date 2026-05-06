@@ -1,0 +1,173 @@
+<Project>
+  <Name>Final</Name>
+  <ProjectItem type="NClass.DiagramEditor.ClassDiagram.ClassDiagram" assembly="NClass.DiagramEditor, Version=2.8.0.1, Culture=neutral, PublicKeyToken=null">
+    <Name>Final</Name>
+    <Language>CSharp</Language>
+    <Entities>
+      <Entity type="Class">
+        <Name>Payer</Name>
+        <Access>Public</Access>
+        <Location left="10" top="317" />
+        <Size width="162" height="173" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string billAddress</Member>
+        <Member type="Field">Payment PayDetails</Member>
+        <Member type="Method">public void selectGroup()</Member>
+        <Member type="Method">public void makePayment()</Member>
+        <Member type="Method">public bool updateProfile()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Group</Name>
+        <Access>Public</Access>
+        <Location left="228" top="317" />
+        <Size width="162" height="230" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string groupName</Member>
+        <Member type="Field">string message</Member>
+        <Member type="Field">DateTime goalDue</Member>
+        <Member type="Field">int moneyRaised</Member>
+        <Member type="Field">int fundingGoal</Member>
+        <Member type="Field">array links</Member>
+        <Member type="Method">public int setGoal()</Member>
+        <Member type="Method">public bool updateMessage()</Member>
+        <Member type="Method">public int remainingGoal()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Payment</Name>
+        <Access>Public</Access>
+        <Location left="10" top="583" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">int donationAmount</Member>
+        <Member type="Field">Payer payerDetails</Member>
+        <Member type="Field">int creditCard</Member>
+        <Member type="Field">int CVC</Member>
+        <Member type="Field">DateTime ExpDate</Member>
+        <Member type="Method">public bool chargeCard()</Member>
+        <Member type="Method">public bool testCard()</Member>
+        <Member type="Method">public int updateGoal()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>User</Name>
+        <Access>Public</Access>
+        <Location left="228" top="10" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">string username</Member>
+        <Member type="Field">string password</Member>
+        <Member type="Field">string email</Member>
+        <Member type="Field">int phone</Member>
+        <Member type="Field">string firstName</Member>
+        <Member type="Field">string lastName</Member>
+        <Member type="Method">private void passwordEncrypt()</Member>
+        <Modifier>Abstract</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>GroupFacilitator</Name>
+        <Access>Public</Access>
+        <Location left="462" top="303" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">bool isVerified</Member>
+        <Member type="Field">int groupID</Member>
+        <Member type="Field">int donorCount</Member>
+        <Member type="Method">public string sendThanks()</Member>
+        <Member type="Method">public void createGroup()</Member>
+        <Member type="Method">public string viewDonors()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>testPayment</Name>
+        <Access>Public</Access>
+        <Location left="228" top="609" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">Payment paymentDetails</Member>
+        <Member type="Field">bool isValid</Member>
+        <Member type="Field">bool updateGoal</Member>
+        <Member type="Method">public void NewMethod()</Member>
+        <Member type="Method">public bool paymentTest(bool isValid)</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Logger</Name>
+        <Access>Public</Access>
+        <Location left="531" top="564" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">array users</Member>
+        <Member type="Field">array encryptPass</Member>
+        <Member type="Field">int groupNums</Member>
+        <Member type="Field">int paymentNums</Member>
+        <Member type="Field">int newField</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+    </Entities>
+    <Containers />
+    <Relationships>
+      <Relationship type="Generalization" first="0" second="3">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>303</X>
+          <Y>251</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Generalization" first="4" second="3">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>544</X>
+          <Y>278</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>303</X>
+          <Y>267</Y>
+        </BendPoint>
+      </Relationship>
+      <Relationship type="Association" first="4" second="1">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Aggregation</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="0" second="1">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="False">
+          <X>198</X>
+          <Y>430</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Association</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="0" second="2">
+        <StartOrientation>Vertical</StartOrientation>
+        <EndOrientation>Vertical</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>87</X>
+          <Y>524</Y>
+        </BendPoint>
+        <BendPoint relativeToStartShape="False">
+          <X>87</X>
+          <Y>558</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Aggregation</AssociationType>
+      </Relationship>
+      <Relationship type="Association" first="2" second="5">
+        <StartOrientation>Horizontal</StartOrientation>
+        <EndOrientation>Horizontal</EndOrientation>
+        <BendPoint relativeToStartShape="True">
+          <X>198</X>
+          <Y>692</Y>
+        </BendPoint>
+        <Direction>Unidirectional</Direction>
+        <AssociationType>Composition</AssociationType>
+      </Relationship>
+    </Relationships>
+  </ProjectItem>
+</Project>

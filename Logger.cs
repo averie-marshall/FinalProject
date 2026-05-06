@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FinalProject
+{
+    internal class Logger
+    {
+       public List<Payer> userPayers = new List<Payer>();
+
+
+        public int groupNums = 0;
+        public int paymentNums = 0;
+       
+    }
+}
