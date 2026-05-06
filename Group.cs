@@ -27,7 +27,7 @@ namespace FinalProject
             this.links = links;
         }
         
-        //smaller constructor for testing rn
+        //smaller constructor for ease
         public Group(string groupName, string message, int fundingGoal, int moneyRaised)
         {
             this.groupName = groupName;

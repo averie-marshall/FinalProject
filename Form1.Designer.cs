@@ -70,6 +70,14 @@
             this.createUserText = new System.Windows.Forms.TextBox();
             this.createPasswordText = new System.Windows.Forms.TextBox();
             this.createAccButton = new System.Windows.Forms.Button();
+            this.facControlLabel = new System.Windows.Forms.Label();
+            this.newGroupLabel = new System.Windows.Forms.Label();
+            this.newGroupMssgLabel = new System.Windows.Forms.Label();
+            this.newFundingGoalLabel = new System.Windows.Forms.Label();
+            this.newGroupBox = new System.Windows.Forms.TextBox();
+            this.newGroupMssgBox = new System.Windows.Forms.TextBox();
+            this.newFundingGoalBox = new System.Windows.Forms.TextBox();
+            this.createGroupButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // TitlePageName
@@ -339,7 +347,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(-3, 134);
+            this.label6.Location = new System.Drawing.Point(-4, 134);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(1269, 20);
             this.label6.TabIndex = 32;
@@ -425,9 +433,86 @@
             this.createAccButton.UseVisualStyleBackColor = true;
             this.createAccButton.Click += new System.EventHandler(this.createAccButton_Click);
             // 
+            // facControlLabel
+            // 
+            this.facControlLabel.AutoSize = true;
+            this.facControlLabel.Location = new System.Drawing.Point(91, 433);
+            this.facControlLabel.Name = "facControlLabel";
+            this.facControlLabel.Size = new System.Drawing.Size(145, 20);
+            this.facControlLabel.TabIndex = 42;
+            this.facControlLabel.Text = "Facilitator Controls:\r\n";
+            // 
+            // newGroupLabel
+            // 
+            this.newGroupLabel.AutoSize = true;
+            this.newGroupLabel.Location = new System.Drawing.Point(27, 475);
+            this.newGroupLabel.Name = "newGroupLabel";
+            this.newGroupLabel.Size = new System.Drawing.Size(139, 20);
+            this.newGroupLabel.TabIndex = 43;
+            this.newGroupLabel.Text = "New Group Name:\r\n";
+            // 
+            // newGroupMssgLabel
+            // 
+            this.newGroupMssgLabel.AutoSize = true;
+            this.newGroupMssgLabel.Location = new System.Drawing.Point(35, 514);
+            this.newGroupMssgLabel.Name = "newGroupMssgLabel";
+            this.newGroupMssgLabel.Size = new System.Drawing.Size(131, 20);
+            this.newGroupMssgLabel.TabIndex = 44;
+            this.newGroupMssgLabel.Text = "Group Message: ";
+            // 
+            // newFundingGoalLabel
+            // 
+            this.newFundingGoalLabel.AutoSize = true;
+            this.newFundingGoalLabel.Location = new System.Drawing.Point(48, 553);
+            this.newFundingGoalLabel.Name = "newFundingGoalLabel";
+            this.newFundingGoalLabel.Size = new System.Drawing.Size(109, 20);
+            this.newFundingGoalLabel.TabIndex = 45;
+            this.newFundingGoalLabel.Text = "Funding Goal:";
+            // 
+            // newGroupBox
+            // 
+            this.newGroupBox.Location = new System.Drawing.Point(172, 472);
+            this.newGroupBox.Name = "newGroupBox";
+            this.newGroupBox.Size = new System.Drawing.Size(151, 26);
+            this.newGroupBox.TabIndex = 46;
+            this.newGroupBox.TextChanged += new System.EventHandler(this.newGroupBox_TextChanged);
+            // 
+            // newGroupMssgBox
+            // 
+            this.newGroupMssgBox.Location = new System.Drawing.Point(172, 514);
+            this.newGroupMssgBox.Name = "newGroupMssgBox";
+            this.newGroupMssgBox.Size = new System.Drawing.Size(151, 26);
+            this.newGroupMssgBox.TabIndex = 47;
+            this.newGroupMssgBox.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            // 
+            // newFundingGoalBox
+            // 
+            this.newFundingGoalBox.Location = new System.Drawing.Point(172, 553);
+            this.newFundingGoalBox.Name = "newFundingGoalBox";
+            this.newFundingGoalBox.Size = new System.Drawing.Size(151, 26);
+            this.newFundingGoalBox.TabIndex = 48;
+            // 
+            // createGroupButton
+            // 
+            this.createGroupButton.Location = new System.Drawing.Point(86, 605);
+            this.createGroupButton.Name = "createGroupButton";
+            this.createGroupButton.Size = new System.Drawing.Size(136, 33);
+            this.createGroupButton.TabIndex = 49;
+            this.createGroupButton.Text = "Create Group\r\n\r\n";
+            this.createGroupButton.UseVisualStyleBackColor = true;
+            this.createGroupButton.Click += new System.EventHandler(this.createGroupButton_Click);
+            // 
             // TrojanGiveback
             // 
             this.ClientSize = new System.Drawing.Size(1044, 728);
+            this.Controls.Add(this.createGroupButton);
+            this.Controls.Add(this.newFundingGoalBox);
+            this.Controls.Add(this.newGroupMssgBox);
+            this.Controls.Add(this.newGroupBox);
+            this.Controls.Add(this.newFundingGoalLabel);
+            this.Controls.Add(this.newGroupMssgLabel);
+            this.Controls.Add(this.newGroupLabel);
+            this.Controls.Add(this.facControlLabel);
             this.Controls.Add(this.createAccButton);
             this.Controls.Add(this.createPasswordText);
             this.Controls.Add(this.createUserText);
@@ -521,6 +606,14 @@
         private System.Windows.Forms.TextBox createUserText;
         private System.Windows.Forms.TextBox createPasswordText;
         private System.Windows.Forms.Button createAccButton;
+        private System.Windows.Forms.Label facControlLabel;
+        private System.Windows.Forms.Label newGroupLabel;
+        private System.Windows.Forms.Label newGroupMssgLabel;
+        private System.Windows.Forms.Label newFundingGoalLabel;
+        private System.Windows.Forms.TextBox newGroupBox;
+        private System.Windows.Forms.TextBox newGroupMssgBox;
+        private System.Windows.Forms.TextBox newFundingGoalBox;
+        private System.Windows.Forms.Button createGroupButton;
     }
 }
 
