@@ -349,9 +349,10 @@
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(-4, 134);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(1269, 20);
+            this.label6.Size = new System.Drawing.Size(1899, 20);
             this.label6.TabIndex = 32;
             this.label6.Text = resources.GetString("label6.Text");
+            this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // label7
             // 
@@ -504,7 +505,7 @@
             // 
             // TrojanGiveback
             // 
-            this.ClientSize = new System.Drawing.Size(1044, 728);
+            this.ClientSize = new System.Drawing.Size(1027, 746);
             this.Controls.Add(this.createGroupButton);
             this.Controls.Add(this.newFundingGoalBox);
             this.Controls.Add(this.newGroupMssgBox);

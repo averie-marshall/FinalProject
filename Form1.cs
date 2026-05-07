@@ -204,6 +204,7 @@ namespace FinalProject
                     loggedInUser = payer;
                     //let people pay now mwhahaha
                     submitButton.Enabled = true;
+                    logger.loginNums++;
                     break; //i dont like using breaks but im stumped
                 }
             }
@@ -320,8 +321,12 @@ namespace FinalProject
         {
 
         }
+ 
 
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
         #endregion
-
     }
 }

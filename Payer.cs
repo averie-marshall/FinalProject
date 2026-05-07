@@ -24,24 +24,11 @@ namespace FinalProject
         
         }
 
-        public void selectGroup()
-        {
-
-        }
-
-        public void makePayment()
-        {
-
-        }
-
         public override string getRole()
         {
             return "Payer";
         }
 
-        public bool updateProfile()
-        {
-            return false;
-        }
+
     }
 }

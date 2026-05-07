@@ -21,16 +21,6 @@ namespace FinalProject
             this.donorCount = donorCount;
         }
 
-        public void sendThanks()
-        {
-
-        }
-
-        public void createGroup(int groupID)
-        {
-
-        }
-
         public void viewDonors(int donorCount)
         {
 

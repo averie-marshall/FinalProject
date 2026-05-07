@@ -15,6 +15,7 @@ namespace FinalProject
         public int groupNums = 0;
         public int paymentNums = 0;
         public int payerNums = 0;
-       
+        public int loginNums = 0;
+
     }
 }

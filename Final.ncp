@@ -8,67 +8,72 @@
         <Name>Payer</Name>
         <Access>Public</Access>
         <Location left="10" top="317" />
-        <Size width="162" height="173" />
+        <Size width="162" height="196" />
         <Collapsed>False</Collapsed>
         <Member type="Field">string billAddress</Member>
         <Member type="Field">Payment PayDetails</Member>
-        <Member type="Method">public void selectGroup()</Member>
-        <Member type="Method">public void makePayment()</Member>
-        <Member type="Method">public bool updateProfile()</Member>
+        <Member type="Constructor">public Payer(string username, string password, string email, int phone, string firstName, string lastName, string billAddress)</Member>
+        <Member type="Constructor">public Payer(string username, string password)</Member>
+        <Member type="Method">public override string getRole()</Member>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
         <Name>Group</Name>
         <Access>Public</Access>
-        <Location left="228" top="317" />
-        <Size width="162" height="230" />
+        <Location left="228" top="303" />
+        <Size width="162" height="247" />
         <Collapsed>False</Collapsed>
         <Member type="Field">string groupName</Member>
         <Member type="Field">string message</Member>
-        <Member type="Field">DateTime goalDue</Member>
         <Member type="Field">int moneyRaised</Member>
         <Member type="Field">int fundingGoal</Member>
         <Member type="Field">array links</Member>
-        <Member type="Method">public int setGoal()</Member>
-        <Member type="Method">public bool updateMessage()</Member>
-        <Member type="Method">public int remainingGoal()</Member>
+        <Member type="Method">public int setGoal(int fundingGoal)</Member>
+        <Member type="Constructor">public Group(string groupName, string message, int fundingGoal, int moneyRaised, array list)</Member>
+        <Member type="Method">public bool updateMessage(string message)</Member>
+        <Member type="Method">public int remainingGoal(int fundingGoal, int moneyRaised)</Member>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
         <Name>Payment</Name>
         <Access>Public</Access>
         <Location left="10" top="583" />
-        <Size width="162" height="216" />
+        <Size width="162" height="247" />
         <Collapsed>False</Collapsed>
         <Member type="Field">int donationAmount</Member>
         <Member type="Field">Payer payerDetails</Member>
-        <Member type="Field">int creditCard</Member>
+        <Member type="Field">group groupDonatingTo</Member>
+        <Member type="Field">long creditCard</Member>
         <Member type="Field">int CVC</Member>
         <Member type="Field">DateTime ExpDate</Member>
         <Member type="Method">public bool chargeCard()</Member>
+        <Member type="Constructor">public Payment(Payer payerDetails, int donationAmount, long creditCard, int CVC, DateTime expDate)</Member>
         <Member type="Method">public bool testCard()</Member>
-        <Member type="Method">public int updateGoal()</Member>
+        <Member type="Method">public int updateGoal(Group groupDonatingTo)</Member>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
         <Name>User</Name>
         <Access>Public</Access>
         <Location left="228" top="10" />
-        <Size width="162" height="216" />
+        <Size width="162" height="247" />
         <Collapsed>False</Collapsed>
-        <Member type="Field">string username</Member>
-        <Member type="Field">string password</Member>
-        <Member type="Field">string email</Member>
-        <Member type="Field">int phone</Member>
-        <Member type="Field">string firstName</Member>
-        <Member type="Field">string lastName</Member>
+        <Member type="Field">public string username</Member>
+        <Member type="Field">public string password</Member>
+        <Member type="Field">public string email</Member>
+        <Member type="Field">public int phone</Member>
+        <Member type="Field">public string firstName</Member>
+        <Member type="Field">public string lastName</Member>
         <Member type="Method">private void passwordEncrypt()</Member>
+        <Member type="Constructor">public User(string username, string password, string email, int phone, string firstName, string lastName)</Member>
+        <Member type="Method">public static string EncryptString(string input)</Member>
+        <Member type="Method">public virtual string getRole()</Member>
         <Modifier>Abstract</Modifier>
       </Entity>
       <Entity type="Class">
         <Name>GroupFacilitator</Name>
         <Access>Public</Access>
-        <Location left="462" top="303" />
+        <Location left="470" top="303" />
         <Size width="162" height="216" />
         <Collapsed>False</Collapsed>
         <Member type="Field">bool isVerified</Member>
@@ -76,7 +81,21 @@
         <Member type="Field">int donorCount</Member>
         <Member type="Method">public string sendThanks()</Member>
         <Member type="Method">public void createGroup()</Member>
+        <Member type="Constructor">public GroupFacilitator(string username, string password)</Member>
         <Member type="Method">public string viewDonors()</Member>
+        <Modifier>None</Modifier>
+      </Entity>
+      <Entity type="Class">
+        <Name>Logger</Name>
+        <Access>Public</Access>
+        <Location left="531" top="564" />
+        <Size width="162" height="216" />
+        <Collapsed>False</Collapsed>
+        <Member type="Field">array users</Member>
+        <Member type="Field">int groupNums</Member>
+        <Member type="Field">int paymentNums</Member>
+        <Member type="Field">int payerNums</Member>
+        <Member type="Field">int loginNums</Member>
         <Modifier>None</Modifier>
       </Entity>
       <Entity type="Class">
@@ -88,21 +107,8 @@
         <Member type="Field">Payment paymentDetails</Member>
         <Member type="Field">bool isValid</Member>
         <Member type="Field">bool updateGoal</Member>
-        <Member type="Method">public void NewMethod()</Member>
+        <Member type="Constructor">public testPayment(Payment paymentDetails)</Member>
         <Member type="Method">public bool paymentTest(bool isValid)</Member>
-        <Modifier>None</Modifier>
-      </Entity>
-      <Entity type="Class">
-        <Name>Logger</Name>
-        <Access>Public</Access>
-        <Location left="531" top="564" />
-        <Size width="162" height="216" />
-        <Collapsed>False</Collapsed>
-        <Member type="Field">array users</Member>
-        <Member type="Field">array encryptPass</Member>
-        <Member type="Field">int groupNums</Member>
-        <Member type="Field">int paymentNums</Member>
-        <Member type="Field">int newField</Member>
         <Modifier>None</Modifier>
       </Entity>
     </Entities>
@@ -113,43 +119,49 @@
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="False">
           <X>303</X>
-          <Y>251</Y>
+          <Y>282</Y>
         </BendPoint>
       </Relationship>
       <Relationship type="Generalization" first="4" second="3">
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
-          <X>544</X>
+          <X>552</X>
           <Y>278</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
           <X>303</X>
-          <Y>267</Y>
+          <Y>298</Y>
         </BendPoint>
       </Relationship>
       <Relationship type="Association" first="4" second="1">
+        <Label>
+        </Label>
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <Direction>Unidirectional</Direction>
         <AssociationType>Aggregation</AssociationType>
       </Relationship>
       <Relationship type="Association" first="0" second="1">
+        <Label>
+        </Label>
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="False">
           <X>198</X>
-          <Y>430</Y>
+          <Y>416</Y>
         </BendPoint>
         <Direction>Unidirectional</Direction>
         <AssociationType>Association</AssociationType>
       </Relationship>
       <Relationship type="Association" first="0" second="2">
+        <Label>
+        </Label>
         <StartOrientation>Vertical</StartOrientation>
         <EndOrientation>Vertical</EndOrientation>
         <BendPoint relativeToStartShape="True">
           <X>87</X>
-          <Y>524</Y>
+          <Y>547</Y>
         </BendPoint>
         <BendPoint relativeToStartShape="False">
           <X>87</X>
@@ -158,7 +170,9 @@
         <Direction>Unidirectional</Direction>
         <AssociationType>Aggregation</AssociationType>
       </Relationship>
-      <Relationship type="Association" first="2" second="5">
+      <Relationship type="Association" first="2" second="6">
+        <Label>
+        </Label>
         <StartOrientation>Horizontal</StartOrientation>
         <EndOrientation>Horizontal</EndOrientation>
         <BendPoint relativeToStartShape="True">

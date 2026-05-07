@@ -11,17 +11,15 @@ namespace FinalProject
     {
         public string groupName;
         public string message;
-        public DateTime goalDue;
         public int fundingGoal;
         public int moneyRaised;
         public Array links;
 
         //all constructor
-        public Group(string groupName, string message, DateTime goalDue, int fundingGoal, int moneyRaised, Array links)
+        public Group(string groupName, string message, int fundingGoal, int moneyRaised, Array links)
         {
             this.groupName = groupName;
             this.message = message;
-            this.goalDue = goalDue;
             this.fundingGoal = fundingGoal;
             this.moneyRaised = moneyRaised;
             this.links = links;
